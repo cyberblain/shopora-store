@@ -1931,6 +1931,11 @@ h1,h2,h3,h4,p{margin-top:0}
      Event wiring
      ============================================================ */
   function onClick(e){
+    var cartLayerNow = $("#cartLayer");
+    if(cartLayerNow && cartLayerNow.classList.contains("open") && Date.now() - cartOpenedAt < 560){
+      var insidePanel = e.target && e.target.closest ? e.target.closest(".cart-panel") : null;
+      if(!insidePanel) return;
+    }
     if(e.target && e.target.classList && e.target.classList.contains("cart-layer")){
       if(Date.now() - cartOpenedAt < 560) return;
       closeCartDrawer();
